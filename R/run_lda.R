@@ -75,7 +75,7 @@ run_lda <- function(x_active, x_supp, y_group, flip_cols, idv = NULL) {
   sc <- add_var_names(sc)
 
   # calculate supplementary vectors
-  supp <- project_supp_vectors2(s, x_supp)
+  supp <- project_supp_vectors(s, x_supp)
   # print(supp)
   # the above is not the same as (formula from Graffelman, 2003)
   # the problem lies in the definitions used: regression or correlation coefficients

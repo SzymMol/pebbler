@@ -55,9 +55,9 @@ run_pca <- function(x_active, x_supp, y_group, flip_cols, idv = NULL) {
   ev <- add_var_names(ev)
 
   # calculate supplementary vectors
-  supp <- project_supp_vectors2(s, x_supp)
+  supp <- project_supp_vectors(s, x_supp)
   # the above is the same as
-  # supp <- project_supp_vectors2(s_std, x_supp)
+  # supp <- project_supp_vectors(s_std, x_supp)
   # and the same as (formula from Graffelman, 2003)
   # f <- as.matrix(s_std)
   # print(t(f) %*% scale(x_supp) / (nrow(f) - 1))
@@ -105,19 +105,6 @@ run_pca <- function(x_active, x_supp, y_group, flip_cols, idv = NULL) {
 
   return(c(list(scores = s, eig_vects = ev, supp = supp, loadings = l, scores_std = s_std),
            extra))
-}
-
-project_supp_vectors2 <- function(scores_xy, supp_df) {
-  # calculate supplementary variables projections for PCA
-  supp <- scores_xy[FALSE, ]
-  if (is.null(supp_df) || ncol(supp_df) == 0 || nrow(supp_df) == 0) return(supp)
-  for (i in 1:length(supp_df)){
-    for (j in 1:length(scores_xy)) {
-      supp[i, j] = cor(scores_xy[, j], supp_df[, i], use = "complete.obs")
-    }
-  }
-  rownames(supp) <- colnames(supp_df)
-  return(supp)
 }
 
 add_var_names <- function(v) {

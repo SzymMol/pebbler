@@ -44,3 +44,7 @@ Depends:
     R (>= 3.5)
 URL: https://github.com/SzymMol/pebbler
 BugReports: https://github.com/SzymMol/pebbler/issues
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
