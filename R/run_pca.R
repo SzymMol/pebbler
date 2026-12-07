@@ -32,8 +32,11 @@ run_pca <- function(x_active, x_supp, y_group, flip_cols, idv = NULL) {
   fit <- prcomp(x_active, center = TRUE, scale. = FALSE)
   s <- as.data.frame(fit$x) # scores U@S (F in Graffelman, 2003)
   ev <- as.data.frame(fit$rotation) # eigenvectors in columns V (G in Graffelman, 2003)
+
+  # check decomposition
   # print(x_active[1, ]-colMeans(x_active))
   # print((as.matrix(s)%*%t(ev))[1, ])
+
   # flip eigenvectors
   for (j in 1:dim(ev)[2]){
     if (ev[which.max(abs(ev[, j])), j] < 0) {
@@ -49,7 +52,7 @@ run_pca <- function(x_active, x_supp, y_group, flip_cols, idv = NULL) {
   }
 
   l <- as.data.frame(t(t(ev) * fit$sdev)) # loadings (covariances between variables and standardized components)
-  s_std <- as.data.frame(t(t(s) / fit$sdev))
+  s_std <- as.data.frame(t(t(s) / fit$sdev)) # standardized scores
 
   l <- add_var_names(l)
   ev <- add_var_names(ev)
@@ -99,9 +102,6 @@ run_pca <- function(x_active, x_supp, y_group, flip_cols, idv = NULL) {
   }
 
   extra <- list(eigen = eigen_df, fit = fit)
-
-  # s$dataset_id <- as.factor(idv)
-  # ev$dataset_id <- as.factor(idv)
 
   return(c(list(scores = s, eig_vects = ev, supp = supp, loadings = l, scores_std = s_std),
            extra))
