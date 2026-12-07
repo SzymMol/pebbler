@@ -69,10 +69,10 @@ pca_num_result_export_server <- function(id, in_split_mode, pca_result) {
           interpret_tag <- tags$h5(paste0('Interpretation examples: within "',
               dataset_name, '" dataset, ',
               'variable "', var_names[which.max(abs(l[,  pca_result()$eigen$PC[1]]))],
-              '" has the strongest association with ',
+              '" has the strongest contribution to ',
               pca_result()$eigen$PC[1], " among all original variables, and ",
               'variable "', var_names[which.max(abs(l[, pca_result()$eigen$PC[2]]))],
-              '" has the strongest association dataset with ',
+              '" has the strongest contribution to ',
               pca_result()$eigen$PC[2], " among all original variables."
           ))
         }
@@ -80,10 +80,10 @@ pca_num_result_export_server <- function(id, in_split_mode, pca_result) {
           var_names <- l[["original_var"]]
           interpret_tag <- tags$h5(paste0("Interpretation examples: ",
              'variable "', var_names[which.max(abs(l[,  pca_result()$eigen$PC[1]]))],
-             '" has the strongest association with ',
+             '" has the strongest contribution to ',
              pca_result()$eigen$PC[1], " among all original variables, and ",
              'variable "', var_names[which.max(abs(l[, pca_result()$eigen$PC[2]]))],
-             '" has the strongest association with ',
+             '" has the strongest contribution to ',
              pca_result()$eigen$PC[2], " among all original variables."
              ))
         }
@@ -210,11 +210,11 @@ pca_num_result_export_server <- function(id, in_split_mode, pca_result) {
         interpret_tag <- tags$h5(
           paste0("Interpretation examples: PCA loadings estimate the covariance
                   between original variables and standardized PCA scores.
-                  The length of a loading vector approximates the standard deviation
+                  The length of a vector approximates the standard deviation
                   of the respective variable.
-                  The cosine of the angle between two loading vectors
-                  (or between a loading vector and an axis) approximates correlation
-                  coefficient between the respective quantities.",
+                  The cosine of the angle between two vectors
+                  (or between a vector and an axis) approximates Pearson
+                  correlation coefficient between the respective quantities.",
                  ifelse("dataset_id" %in% colnames(pca_result()$scores),
                         " Results were obtained separately for each dataset.", "")))
         tagList(

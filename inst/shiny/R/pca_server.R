@@ -30,7 +30,7 @@ pca_server <- function(id, rv) {
         req(roles_ready())
         if (is.null(rv$data)) {
           dat <- rv$filtered_data
-          showNotification("PCA running on unprocessed data",
+          showNotification("PCA running on unpreprocessed data",
                            type = "warning", duration = 4)
         }
         else {

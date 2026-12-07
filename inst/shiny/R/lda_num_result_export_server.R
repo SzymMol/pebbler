@@ -19,24 +19,24 @@ lda_num_result_export_server <- function(id, in_split_mode, lda_result) {
           interpret_tag <- tags$h5(paste0("Interpretation examples: ",
               lda_result()$axis_pct$LD[1], " explains ",
               sprintf("%.2f", lda_result()$axis_pct$pct[1]),
-              '% of a ratio of between-class variance and within-class variance in "',
+              '% of the ratio of between-class variance and within-class variance in "',
               lda_result()$axis_pct$dataset_id[1], '" dataset, and ',
               lda_result()$axis_pct$LD[2], " explains ",
               sprintf("%.2f", lda_result()$axis_pct$pct[2]),
-              '% of a ratio of between-class variance and within-class variance in "',
+              '% of the ratio of between-class variance and within-class variance in "',
               lda_result()$axis_pct$dataset_id[2], '" dataset.'))
         }
         else {
           interpret_tag <- tags$h5(paste0("Interpretation examples: ",
              lda_result()$axis_pct$LD[1], " explains ",
              sprintf("%.2f", lda_result()$axis_pct$pct[1]),
-             "% of a ratio of between-class variance and within-class variance in the dataset, and ",
+             "% of the ratio of between-class variance and within-class variance in the dataset, and ",
              lda_result()$axis_pct$LD[2], " explains ",
              sprintf("%.2f", lda_result()$axis_pct$pct[2]),
-             "% of a ratio of between-class variance and within-class variance in the dataset."))
+             "% of the ratio of between-class variance and within-class variance in the dataset."))
         }
         tagList(
-          downloadButton(ns("download_axis_pct_tbl"), "Export eigenvalues table"),
+          downloadButton(ns("download_axis_pct_tbl"), "Export singular values table"),
           interpret_tag
         )
       })
@@ -72,10 +72,10 @@ lda_num_result_export_server <- function(id, in_split_mode, lda_result) {
           interpret_tag <- tags$h5(paste0('Interpretation examples: within "',
               dataset_name, '" dataset, ',
               'variable "', var_names[which.max(abs(l[,  lda_result()$axis_pct$LD[1]]))],
-              '" has the strongest association with ',
+              '" has the strongest contribution to ',
               lda_result()$axis_pct$LD[1], " among all original variables, and ",
               'variable "', var_names[which.max(abs(l[, lda_result()$axis_pct$LD[2]]))],
-              '" has the strongest association dataset with ',
+              '" has the strongest contribution to ',
               lda_result()$axis_pct$LD[2], " among all original variables."
           ))
         }
@@ -83,10 +83,10 @@ lda_num_result_export_server <- function(id, in_split_mode, lda_result) {
           var_names <- l[["original_var"]]
           interpret_tag <- tags$h5(paste0("Interpretation examples: ",
              'variable "', var_names[which.max(abs(l[,  lda_result()$axis_pct$LD[1]]))],
-             '" has the strongest association with ',
+             '" has the strongest contribution to ',
              lda_result()$axis_pct$LD[1], " among all original variables, and ",
              'variable "', var_names[which.max(abs(l[, lda_result()$axis_pct$LD[2]]))],
-             '" has the strongest association with ',
+             '" has the strongest contribution to ',
              lda_result()$axis_pct$LD[2], " among all original variables."
              ))
         }
