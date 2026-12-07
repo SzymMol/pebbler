@@ -213,6 +213,7 @@ The table can be exported to `*.csv` file using "Export eigenvalues table"
 button.
 Results presented above reproduce Tab. A1 from Mol et al. (2024).
 
+<<<<<<< HEAD
 For singular value $\boldsymbol{S}_{k,k}$, 
 the corresponding eigenvalue $\lambda_k$ 
 is calculated using
@@ -227,6 +228,18 @@ $$
 $$
 Eigenvalues in PCA (for centered data) 
 computed with SVD method or covariance 
+=======
+For singular value $\boldsymbol{S}_{k,k}$, the corresponding eigenvalue 
+$\lambda_k$ is calculated using
+$$
+\lambda_k = \frac{(\boldsymbol{S}_{k,k})^2}{n-1}
+$$
+The percent of variance explained by each component is obtained as
+$$
+\%\lambda_k = \frac{\lambda_k}{\sum_{i=1}^p \lambda_i}
+$$
+Eigenvalues in PCA (for centered data) computed with SVD method or covariance 
+>>>>>>> e96ef3c4bd2696a51e6e2b36e618e83b4cfc557b
 matrix eigendecomposition method are identical. 
 ```{r}
 data('witow', package = 'pebbler')
@@ -277,9 +290,16 @@ print(abs_error)
 Moreover, PC~k~ coefficients have a natural interpretation based on the 
 properties outlined above. 
 Let $\vec{x}$ be a row of $\boldsymbol{X}$, then
+<<<<<<< HEAD
 
 $$
 \text{score } PC_k = \vec{x} \boldsymbol {\cdot} \vec{v}_k = \sum_{i=1}^p x_i \boldsymbol{V}_{i, k} = \sum_{i=1}^p \boldsymbol{V}_{i, k} x_i
+=======
+$$
+\text{score } PC_k = \vec{x} \boldsymbol {\cdot} \vec{v}_k = 
+\sum_{i=1}^p x_i \boldsymbol{V}_{i, k} = 
+\sum_{i=1}^p \boldsymbol{V}_{i, k} x_i
+>>>>>>> e96ef3c4bd2696a51e6e2b36e618e83b4cfc557b
 $$
 Therefore, eigenvectors coefficients can be interpreted as 
 the contributions of original variables values to the respective PC score. 
@@ -446,7 +466,10 @@ data (individual observations in rows).
 Each observation is labeled (belongs to a class or group) and there are $m$ 
 classes (groups) in total. 
 LDA calculation is based on the eigendecomposition of matrix
+<<<<<<< HEAD
 
+=======
+>>>>>>> e96ef3c4bd2696a51e6e2b36e618e83b4cfc557b
 $$
 \boldsymbol{S}_w^{-1} \boldsymbol{S}_b
 $$
@@ -514,9 +537,15 @@ $\boldsymbol{X} - \bar{\mu}_{prior}$ to the frame of reference given by linear
 discriminants. 
 
 Let $\vec{x}$ be a row of $\boldsymbol{X} - \bar{\mu}_{prior}$, then
+<<<<<<< HEAD
 
 $$
 \text{score } LD_k = \vec{x} \boldsymbol {\cdot} \vec{c}_k = \sum_{i=1}^p x_i \boldsymbol{C}_{i, k}
+=======
+$$
+\text{score } LD_k = \vec{x} \boldsymbol {\cdot} \vec{c}_k = 
+\sum_{i=1}^p x_i \boldsymbol{C}_{i, k}
+>>>>>>> e96ef3c4bd2696a51e6e2b36e618e83b4cfc557b
 $$
 Therefore, the coefficients in columns of $\boldsymbol{C}$ can be interpreted as 
 the contributions of original variables values to the respective LD score. 
