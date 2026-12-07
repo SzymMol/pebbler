@@ -34,12 +34,17 @@ run_pebbler() # opens pebbler app
 ```
 
 ## Examples
-TO DO
+
+You can view a demonstration of 'pebbler' usage in the vignette provided:
+
+``` r
+vignette("usage_examples", package = "pebbler")
+```
 
 ## Citation
 If you use 'pebbler' for scientific research, please cite our works. 
 You can view the preferred bibliographic source using R console:
 
 ``` r
-citation('pebbler') # displays pebbler citation information
+citation("pebbler") # displays pebbler citation information
 ```
