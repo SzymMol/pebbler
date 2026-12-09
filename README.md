@@ -1,6 +1,7 @@
 # pebbler
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/SzymMol/pebbler/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/SzymMol/pebbler/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 pebbler: Multivariate Statistics in Geoscience Made Easy
