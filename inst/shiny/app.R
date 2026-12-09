@@ -8,7 +8,6 @@ library(MASS)
 library(scales)
 library(tidyr)
 library(plotly)
-library(grid)
 library(pebbler)
 
 FILLABLE_SHAPES <- c(21, 22, 23, 24, 25)
