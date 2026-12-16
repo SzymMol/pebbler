@@ -1,7 +1,7 @@
 Package: pebbler
 Type: Package
 Title: Multivariate Statistics in Geoscience Made Easy
-Version: 0.1.0
+Version: 1.0.0
 Authors@R: c(
     person(
       "Szymon", "Mol",

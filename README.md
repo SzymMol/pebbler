@@ -2,6 +2,7 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/SzymMol/pebbler/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/SzymMol/pebbler/actions/workflows/R-CMD-check.yaml)
+[![CRAN status](https://www.r-pkg.org/badges/version/pebbler)](https://CRAN.R-project.org/package=pebbler)
 <!-- badges: end -->
 
 pebbler: Multivariate Statistics in Geoscience Made Easy
@@ -18,7 +19,13 @@ sediment grains morphometry, geochemistry, particle size distributions, etc.
 
 ## Installation
 
-You can install the development version of 'pebbler' from [GitHub repository](https://github.com/SzymMol/pebbler) with:
+You can install 'pebbler' from CRAN:
+
+``` r
+install.packages("pebbler")
+```
+
+Alternatively, you can install the development version of 'pebbler' from [GitHub repository](https://github.com/SzymMol/pebbler) with:
 
 ``` r
 # install.packages("pak")
