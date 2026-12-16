@@ -11,6 +11,15 @@ build_ordination_plot <- function(sc, hulls, cents, av, sv, group_colname,
   }
 
   group_present <- !is.null(group_colname)
+  if (group_present) {
+    classes <- unique(cents$group)
+    grp_colors <- setNames(
+      scales::hue_pal()(length(classes)),
+      classes
+    )
+  }
+  fill_flag <- FALSE
+  color_flag <- FALSE
   p <- ggplot()
 
   if (isTRUE(cfg$fill_hulls) && nrow(hulls) > 0 && group_present) {
@@ -27,6 +36,7 @@ build_ordination_plot <- function(sc, hulls, cents, av, sv, group_colname,
         alpha = cfg$hull_fill_alpha, color = NA, show.legend = FALSE
       )
     }
+    fill_flag <- TRUE
   }
 
   if (isTRUE(cfg$show_hull_outlines) && nrow(hulls) > 0 && group_present) {
@@ -43,6 +53,7 @@ build_ordination_plot <- function(sc, hulls, cents, av, sv, group_colname,
         fill = NA, linewidth = 1.0, alpha = 0.98, show.legend = FALSE
       )
     }
+    color_flag <- TRUE
   }
 
   if (isTRUE(cfg$show_zero_axes)) {
@@ -66,6 +77,8 @@ build_ordination_plot <- function(sc, hulls, cents, av, sv, group_colname,
           shape = 21, size = cfg$pt_size, alpha = cfg$pt_alpha, show.legend = !isTRUE(cfg$show_centroids)
         )
       }
+      color_flag <- TRUE
+      fill_flag <- TRUE
     } else {
       if (multi_id) {
         p <- p + geom_point(
@@ -103,6 +116,7 @@ build_ordination_plot <- function(sc, hulls, cents, av, sv, group_colname,
         size = cfg$centroid_size, shape = 21, color = "black", stroke = 0.35, alpha = 1, show.legend = TRUE
       )
     }
+    fill_flag <- TRUE
   }
 
   if (!interactive && !is.null(av) && nrow(av) > 0) {
@@ -131,6 +145,13 @@ build_ordination_plot <- function(sc, hulls, cents, av, sv, group_colname,
         arrow = arrow(length = unit(0.24, "cm")), color = "red3", linewidth = 1.1, show.legend = FALSE, inherit.aes = FALSE
       )
     }
+  }
+
+  if (fill_flag) {
+    p <- p +  scale_fill_manual(values = grp_colors)
+  }
+  if (color_flag) {
+    p <- p + scale_color_manual(values = grp_colors)
   }
 
   show_cent <- isTRUE(cfg$show_centroids) && isTRUE(cfg$show_centroid_labels) && nrow(cents) > 0 && group_present
