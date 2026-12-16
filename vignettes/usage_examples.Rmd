@@ -121,6 +121,15 @@ button. It restores original data.
 explicitly restoring original data using "Undo preprocessing". 
 "Apply preprocessing" always operates on original data, therefore preprocessing
 effects do not cumulate between sequential button clicks. 
+* Preprocessing does not change column names. 
+If you perform preprocessing, the variable labels displayed in PCA or LDA plots 
+(e.g., "a") reflect in fact preprocessed values (e.g., standardized "a"), not 
+original ones. 
+* clr transformation produces data with singular covariance matrix 
+(because each row sums to 0). 
+PCA algorithms utilized in pebbler are capable of handling this case properly. 
+But, LDA procedures rely on matrix inversion. 
+Therefore, it is discouraged to run LDA on data preprocessed with clr. 
 
 ## 1.4 PCA
 ### 1.4.1 Run PCA
@@ -332,13 +341,13 @@ Components of $\vec{s}_{k}$ can also be calculated using other formulas
 and standardized supplementary values $\boldsymbol{X}^{sup}_{\cdot, k}$. 
 $$
 \boldsymbol{F} = \sqrt{n-1}\boldsymbol{U} \\
-\vec{s}_{k} = \frac{1}{(n-1)} \boldsymbol{F}^\top \boldsymbol{X}^{sup}_{\cdot, k} \\ 
+\vec{s}_{k} = \frac{1}{n-1} \boldsymbol{F}^\top \boldsymbol{X}^{sup}_{\cdot, k} \\ 
 \vec{s}_{k} = (\boldsymbol{F}^\top \boldsymbol{F})^{-1} \boldsymbol{F}^\top \boldsymbol{X}^{sup}_{\cdot, k}
 $$
 
 ```{r}
 ## different methods of supplementary vectors calculation
-print(cor(sc[, 1:4], dat[roles$supp]))
+print(cor(sc, dat[roles$supp]))
 f <- as.matrix(t(t(sc) / fit$sdev)) # standardized scores
 print(t(f) %*% scale(dat[roles$supp]) / (nrow(f) - 1))
 print(solve(t(f)%*%f)%*%t(f)%*%scale(dat[roles$supp]))
@@ -370,9 +379,16 @@ sc_std <- t(t(sc) / fit$sdev) # standardized scores
 Loadings represent covariances between original variables and standardized 
 components 
 (https://stats.stackexchange.com/questions/143905/loadings-vs-eigenvectors-in-pca-when-to-use-one-or-another).
+If both supplementary variables and PCA components are standardized, 
+supplementary vectors meaning is consistent with loadings, i.e., they represent
+covariances. 
 ```{r}
 ## check covariance accuracy
 abs_error <- max(abs(l - cov(X, sc_std))) 
+print(abs_error)
+
+## check supplementary vectors for standardized variables
+abs_error <- max(abs(cor(sc, dat[roles$supp]) - cov(sc_std, scale(dat[roles$supp])))) 
 print(abs_error)
 ```
 The length of a vector $\vec{r}_k$ ($k$-th row in PCA loadings table) 
@@ -540,12 +556,78 @@ LDA scores represent positions of data points in the linear discriminants frame
 of reference.
 
 # 2 Comparison of multiple datasets
+The aim of this section is to demonstrate the capabilities of pebbler in terms 
+of working with multiple datasets.
+
+We used data from `witow_data_excl_outliers.csv` in [Zenodo repository](https://doi.org/10.5281/zenodo.23438681).
+A column `section` was added to the file. 
+We set values in `section` column to `'low'` if `hgt_max <= 2.3` and otherwise 
+to `'up'`.
+
+## 2.1 Choose dataset identifier column
+Let us assume that the input file was loaded as well as active, grouping, and 
+supplementary variables were selected. 
+
+<img src="graphics/cmp_mode_start.png" width="700"/>
+
+Now, we choose "Top-level dataset identifier". 
+This variable activates comparison mode.
+
+Further options can be modified:
+
+* "Dataset IDs to compare" allows the choice of datasets to be analyzed 
+* "Ordination mode" can be set to either
+  * "Common for selected IDs" or
+  * "Separate for each ID (overlaid)"
+
+The default choice of "Ordination mode" is "Separate for each ID (overlaid)". 
+In this mode, preprocessing and multivariate statistical analyses (PCA or LDA) 
+are performed separately for each selected dataset. 
+Eventually, the results obtained are plotted together (see section 2.3).
+This workflow can be used to determine the similarity between datasets analyzed.
+
+On the other hand, "Common for selected IDs" mode treats selected datasets as 
+one. 
+The program operates in the same way as presented in chapter 1, but on a 
+restricted subset of rows in the input file. 
+This mode is helpful to filter datasets (or classes) to be excluded from 
+statistical analysis. 
+
+For example, only fine-, medium- and coarse-grained sandstones ("f", "m", "c") 
+can be selected as the input for PCA. 
+
+<img src="graphics/cmp_mode_pooling.png" width="700"/>
+
+
+## 2.2 Preprocessing remarks
+
+* Preprocessing in "Separate for each ID (overlaid)" mode is performed 
+separately for each dataset. 
+In practice, it means there is no information leak between datasets. 
+* For example, mean and standard deviation in z-score standarization are 
+calculated within one dataset.
+It can be observed in histograms that values after standarization are centered 
+around 0 for each active column and dataset. 
+
+## 2.3 Plotting multiple datasets
+
+<img src="graphics/cmp_mode_plots.png" width="700"/>
+
+* Principal components orientation can be adjusted separately for each dataset. 
+* Biplots obtained for separate datasets are superimposed on each other by 
+default. 
+Otherwise "Show each dataset in a separate panel (static mode only)" can be 
+selected.  
+* Other plots and data tables are presented in the same way as in the single 
+dataset case. 
+* The interpretation of quantities obtained imitates the single dataset case. 
 
 # References
-1. Witów paper
-2. Dataset
-3. Gabriel 1971
-4. https://stats.stackexchange.com/questions/134282/relationship-between-svd-and-pca-how-to-use-svd-to-perform-pca
-5. https://stats.stackexchange.com/questions/143905/loadings-vs-eigenvectors-in-pca-when-to-use-one-or-another 
-6. Jackson 1993, https://www.jstor.org/stable/1939574?seq=1 
-7. Grafellman 2003
+
+1. amoeba. 2021. “Relationship between SVD and PCA. How to use SVD to perform PCA?” Forum post. Cross Validated. https://stats.stackexchange.com/q/134282.
+2. Gabriel, K. R. 1971. “The Biplot Graphic Display of Matrices with Application to Principal Component Analysis.” Biometrika 58 (3): 453–67. https://doi.org/10.1093/biomet/58.3.453.
+3. Graffelman, J., and Aluja-Banet, T. 2003. “Optimal Representation of Supplementary Variables in Biplots from Principal Component Analysis and Correspondence Analysis.” Biometrical Journal 45 (4): 491–509. https://doi.org/10.1002/bimj.200390027.
+4. Jackson, D. A. 1993. “Stopping Rules in Principal Components Analysis: A Comparison of Heuristical and Statistical Approaches.” Ecology 74 (8): 2204–14. https://doi.org/10.2307/1939574.
+5. Mol, S., Ninard, K., Kuźma, A., Deryk, A., and Łapcik, P. 2024. “A Multivariate Approach to Pebble Morphometry: A Case Study of Witów Section (Southern Poland).” Annales Societatis Geologorum Poloniae 94: 273–86. https://doi.org/10.14241/asgp.2024.11.
+6. Mol, S., Ninard, K., Kuźma, A., Deryk, A., and Łapcik, P. 2026. Pebble Morphometry Measurements from Witów Site (Southern Poland). https://doi.org/10.5281/zenodo.23438681.
+7. user2696565. 2015. “Loadings vs eigenvectors in PCA: when to use one or another?” Forum post. Cross Validated. https://stats.stackexchange.com/q/143905.
