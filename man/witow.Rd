@@ -36,11 +36,17 @@ A data frame with 1432 rows and 7 columns:
 \usage{
 witow
 }
+\value{
+A tibble: 1,432 × 7
+}
 \description{
 A dataset containing 3D morphometric measurements of pebble grains
 (with diameter >= 8 mm) from a 4.4-m-high section of the Witów Series
 gravel deposits in the Witów Quarry (southern Poland).
 For details of geological setting, sampling and measurement methods,
 refer to \doi{doi:10.14241/asgp.2024.11}.
+}
+\examples{
+data('witow', package = 'pebbler')
 }
 \keyword{datasets}

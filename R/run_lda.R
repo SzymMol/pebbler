@@ -10,6 +10,7 @@
 #' @param flip_cols vector of logical values indicating whether the sign of the
 #'  respective LD column needs to be flipped
 #' @param idv dataset name (if multiple datasets are analyzed)
+#' @returns List of 5: scores, scaling, supp, fit, axis_pct
 #' @examples
 #' data('witow', package = 'pebbler')
 #' dat <- witow

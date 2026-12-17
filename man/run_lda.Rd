@@ -18,6 +18,9 @@ respective LD column needs to be flipped}
 
 \item{idv}{dataset name (if multiple datasets are analyzed)}
 }
+\value{
+List of 5: scores, scaling, supp, fit, axis_pct
+}
 \description{
 Compute LDA results.
 The procedure utilizes \code{\link[MASS]{lda}} from \code{MASS} package.

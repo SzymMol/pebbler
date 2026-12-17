@@ -2,7 +2,6 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/SzymMol/pebbler/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/SzymMol/pebbler/actions/workflows/R-CMD-check.yaml)
-[![CRAN status](https://www.r-pkg.org/badges/version/pebbler)](https://CRAN.R-project.org/package=pebbler)
 <!-- badges: end -->
 
 pebbler: Multivariate Statistics in Geoscience Made Easy

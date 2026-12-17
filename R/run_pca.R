@@ -10,6 +10,7 @@
 #' @param flip_cols vector of logical values indicating whether the sign of the
 #'  respective PC vector needs to be flipped
 #' @param idv dataset name (if multiple datasets are analyzed)
+#' @returns List of 7: scores, eig_vects, supp, loadings, scores_std, eigen, fit
 #' @examples
 #' data('witow', package = 'pebbler')
 #' dat <- witow

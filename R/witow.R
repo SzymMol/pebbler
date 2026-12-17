@@ -31,6 +31,9 @@
 #'    }
 #' }
 #'
+#' @returns A tibble: 1,432 × 7
+#' @examples
+#' data('witow', package = 'pebbler')
 #' @source \doi{doi:10.5281/zenodo.23438681}
 #' @docType data
 #' @name witow
