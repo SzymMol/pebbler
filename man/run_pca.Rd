@@ -18,6 +18,9 @@ respective PC vector needs to be flipped}
 
 \item{idv}{dataset name (if multiple datasets are analyzed)}
 }
+\value{
+List of 7: scores, eig_vects, supp, loadings, scores_std, eigen, fit
+}
 \description{
 Compute PCA results.
 The procedure utilizes \code{\link{prcomp}}.

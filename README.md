@@ -18,7 +18,13 @@ sediment grains morphometry, geochemistry, particle size distributions, etc.
 
 ## Installation
 
-You can install the development version of 'pebbler' from [GitHub repository](https://github.com/SzymMol/pebbler) with:
+You can install 'pebbler' from CRAN:
+
+``` r
+install.packages("pebbler")
+```
+
+Alternatively, you can install the development version of 'pebbler' from [GitHub repository](https://github.com/SzymMol/pebbler) with:
 
 ``` r
 # install.packages("pak")

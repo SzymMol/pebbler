@@ -6,6 +6,12 @@
 \usage{
 ignore_unused_imports()
 }
+\value{
+NULL object
+}
 \description{
 Avoid disturbing Import notes when running devtools::check()
+}
+\examples{
+pebbler:::ignore_unused_imports()
 }

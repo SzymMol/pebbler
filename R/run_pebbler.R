@@ -3,6 +3,7 @@
 #' Run pebbler ShinyApp
 #'
 #' @export
+#' @returns NULL object
 #' @examples
 #' if (interactive()) {
 #'   run_pebbler()

@@ -26,7 +26,7 @@ We provide two examples:
 
 # 1 Reproduction of results from Mol et al. (2024)
 Mol et al. (2024) (https://doi.org/10.14241/asgp.2024.11) introduces the use of 
-Principal Component Analysis (PCA) in pebbles grain morphometry. 
+Principal Component Analysis (PCA) in pebble morphometry. 
 
 In this demonstration, we aim to:
 
@@ -65,14 +65,17 @@ When your input file is loaded, you can choose variables:
 
 Variables meaning:
 
-* "Active variables" are numerical values used to train the model (PCA or LDA).
+* "Active variables" are numerical values that determine the ordination 
+(they are used to "train models" of PCA or LDA). 
 At least two active variables have to be selected.
-* A "grouping variable" works as a label and does not affect PCA results, 
-but is essential for supervised learning (e.g., LDA).
+* A "grouping variable" works as a label. 
+It is used for coloring points, convex hulls, and centroids.
+It does not affect PCA results, but is essential to define the groups in LDA.
 * "Supplementary variables" are passive numerical values. 
-They are not used to train the model, but are projected on the model results.
+They do not contribute to the ordination (they are not used to "train the 
+model"), but are projected onto its results.
 The same column cannot be both active and passive.
-* "Top-level dataset identifier" is used to perform comparison between datasets. 
+* "Top-level dataset identifier" is used to compare datasets. 
 It will be explained later in this file (chapter 2).
 
 Click "Apply variables" button and move to "Preprocessing" tab.
@@ -120,11 +123,15 @@ button. It restores original data.
 * We strongly discourage doing preprocessing tranformations twice without 
 explicitly restoring original data using "Undo preprocessing". 
 "Apply preprocessing" always operates on original data, therefore preprocessing
-effects do not cumulate between sequential button clicks. 
+effects do not cumulate between sequential button clicks and the log shows only 
+the last run.
 * Preprocessing does not change column names. 
 If you perform preprocessing, the variable labels displayed in PCA or LDA plots 
 (e.g., "a") reflect in fact preprocessed values (e.g., standardized "a"), not 
 original ones. 
+* Clicking “Apply variables” again or changing the ordination mode (chapter 2) 
+resets data to their unpreprocessed state. Apply preprocessing again after 
+such a change.
 * clr transformation produces data with singular covariance matrix 
 (because each row sums to 0). 
 PCA algorithms utilized in pebbler are capable of handling this case properly. 
@@ -135,14 +142,14 @@ Therefore, it is discouraged to run LDA on data preprocessed with clr.
 ### 1.4.1 Run PCA
 <img src="graphics/pebbler_pca_start.png" width="700"/>
 
-* You can use these checkboxes to change the orientation of principal components
+* You can use these checkboxes to change the orientation of principal component
 (PC) vectors. By default, the orientation of a PC vector is selected such that
 the vector component with the largest absolute value is positive.
 * After clicking "Run PCA", PCA on preprocessed data is computed using 
 `pebbler::run_pca()`.
 
 ### 1.4.2 PCA biplot
-After obtanining PCA results, a biplot is generated.
+After obtaining PCA results, a biplot is generated.
 The content of the chart is controlled with a panel:
 
 <img src="graphics/pebbler_pca_biplot_control.png" width="700"/>
@@ -175,7 +182,7 @@ axes or eigenvectors.
 or scores.
 
 To overcome the problem of different magnitude of variance in different 
-principal directions, standarization can be introduced (see https://stats.stackexchange.com/questions/134282/relationship-between-svd-and-pca-how-to-use-svd-to-perform-pca for additional explanation of the formulas below). 
+principal directions, standardization can be introduced (see https://stats.stackexchange.com/questions/134282/relationship-between-svd-and-pca-how-to-use-svd-to-perform-pca for additional explanation of the formulas below). 
 
 * Loadings are columns of $\boldsymbol{V}\boldsymbol{S}^\top/\sqrt{n-1}$
 * Standardized PCA scores are obtained with equation $\sqrt{n-1}\boldsymbol{U}$
@@ -193,7 +200,56 @@ Figs 7, 8 from Mol et al. (2024) can be reproduced using flipped PC3,
 "Raw eigenvectors ..." scaling 
 and a careful choice of graphical options. 
 
-### 1.4.4 PCA scree plot
+### 1.4.4 Interactive measurements of angles and centroid distances
+
+Tick "Interactive plot mode (measure & compare)" above the biplot. 
+The plot becomes interactive (zoom, pan and hover), and two information lines 
+appear below it: one for angles and one for centroid distances. 
+All measurements are made in the plane of the two displayed components and are 
+cleared when another pair of axes is selected.
+
+#### Angle between two vectors
+
+1. Click an active or supplementary vector to set it as the reference. 
+To use an axis direction as the reference instead, click an axis selector: 
+a point on the axis near the unit distance from the origin, on its positive or 
+negative side (hovering over it shows, e.g., "Axis selector: PC1").
+2. Click a second vector or axis selector. 
+The angle between the two vectors is drawn as a sector labeled with cos(θ), 
+and the information line shows the reference vector, the compared vector, 
+the angle θ in degrees, and the value of cos(θ).
+3. Click further vectors to compare them with the same reference. 
+
+"Clear vector reference" starts a new comparison.
+
+#### Distance between two centroids
+
+Centroids are shown when a grouping variable is selected and "Show centroids (for groups)" is ticked.
+
+1. Click a centroid to set it as the reference.
+2. Click a second centroid. 
+A line labeled with the distance "d" joins the two centroids, and the 
+information line shows the Euclidean distance between them, 
+in the units of the selected scaling.
+3. Click further centroids to measure their distances from the same reference. 
+
+"Clear centroid reference" starts again.
+
+In "Separate for each ID (overlaid)" mode (chapter 2), setting a reference 
+centroid also draws arrows to the centroids of the same group in the other 
+datasets, showing their displacement.
+
+#### Remarks
+* The cosine of the angle between two variable vectors approximates the 
+correlation between the variables only in the "Loadings and standardized PCA 
+scores" scaling (see section 1.4.10).
+* Angles and distances are measured on a two-dimensional projection. 
+The values obtained approximate true (higher dimensional) angles and distances. 
+Therefore, the percentage of variance explained by the displayed components 
+should be reported with any measurement. 
+* The same tools works with LDA biplots.
+
+### 1.4.5 PCA scree plot
 <img src="graphics/pebbler_pca_scree_plot.png" width="700"/>
 
 A scree plot visualizes the amount of variance explained by each principal 
@@ -204,15 +260,15 @@ principal components in the dataset analyzed (e.g., Jackson, 1993).
 Broken-stick value ($b_k$) for $k$-th principal component in a PCA with total 
 $p$ components is calculated using formula
 $$
-b_k = \frac{1}{p}\sum_{i=k}^{p}\frac{1}{k}
+b_k = \frac{1}{p}\sum_{i=k}^{p}\frac{1}{i}
 $$
 
 The broken-stick curve visibility can be controlled using "Show broken stick" 
 checkbox.
-"Export scree biplot" button saves the scree plot to a file with selected 
+"Export scree plot" button saves the scree plot to a file with selected 
 format.
 
-### 1.4.5 Eigenvalues
+### 1.4.6 Eigenvalues
 <img src="graphics/pebbler_pca_eigenvalues.png" width="700"/>
 
 A table with eigenvalues ($\lambda_k$), 
@@ -229,7 +285,7 @@ $$
 $$
 The percent of variance explained by each component is obtained as
 $$
-\%\lambda_k = \frac{\lambda_k}{\sum_{i=1}^p \lambda_i}
+\%\lambda_k = \frac{\lambda_k}{\sum_{i=1}^p \lambda_i} \cdot 100
 $$
 Eigenvalues in PCA (for centered data) computed with SVD method or covariance 
 matrix eigendecomposition method are identical. 
@@ -248,7 +304,7 @@ eigvals_cov <- eigen(cov(X))$values
 abs_error <- max(abs(eigvals_cov - eigvals_svd)) # check accuracy
 print(abs_error) 
 ```
-### 1.4.6 Eigenvectors
+### 1.4.7 Eigenvectors
 
 <img src="graphics/pebbler_pca_eigenvectors.png" width="700"/>
 
@@ -286,7 +342,7 @@ $$
 \text{score } PC_k = \vec{x} \boldsymbol {\cdot} \vec{v}_k = \sum_{i=1}^p x_i \boldsymbol{V}_{i, k} = \sum_{i=1}^p \boldsymbol{V}_{i, k} x_i
 $$
 
-Therefore, eigenvectors coefficients can be interpreted as 
+Therefore, eigenvector coefficients can be interpreted as 
 the contributions of original variables values to the respective PC score. 
 
 <!-- We take the basis vector associated with PC~k~  -->
@@ -317,7 +373,7 @@ the contributions of original variables values to the respective PC score.
 <!-- \end{pmatrix} -->
 <!-- $$ -->
 
-### 1.4.7 Supplementary vectors
+### 1.4.8 Supplementary vectors
 
 <img src="graphics/pebbler_pca_supp_vectors.png" width="700"/>
 
@@ -337,7 +393,7 @@ positive multipliers scaling, identical values are obtained when standardized
 PCA scores are used instead of raw PCA scores.
 
 Components of $\vec{s}_{k}$ can also be calculated using other formulas 
-(Grafellman and Aluja-Banet, 2003) for standardized PCA scores $\boldsymbol{F}$
+(Graffelman and Aluja-Banet, 2003) for standardized PCA scores $\boldsymbol{F}$
 and standardized supplementary values $\boldsymbol{X}^{sup}_{\cdot, k}$. 
 $$
 \boldsymbol{F} = \sqrt{n-1}\boldsymbol{U} \\
@@ -352,13 +408,13 @@ f <- as.matrix(t(t(sc) / fit$sdev)) # standardized scores
 print(t(f) %*% scale(dat[roles$supp]) / (nrow(f) - 1))
 print(solve(t(f)%*%f)%*%t(f)%*%scale(dat[roles$supp]))
 ```
-### 1.4.8 PCA scores
+### 1.4.9 PCA scores
 
 A table with PCA scores ($\boldsymbol{U}\boldsymbol{S}$) is given.
 For each observation, PCA scores are displayed as rows of the table. 
 The table can be exported to `*.csv` file using "Export scores table" button.
 
-### 1.4.9 PCA loadings
+### 1.4.10 PCA loadings
 
 <img src="graphics/pebbler_pca_loadings.png" width="700"/>
 
@@ -425,7 +481,7 @@ cos_12 <- l[1, ]%*%l[2, ] / (sqrt(sum(l[1, ]^2))*sqrt(sum(l[2, ]^2)))
 print(abs(cos_12 - cor(X[, 1], X[, 2])))
 ```
 
-### 1.4.10 PCA standardized scores
+### 1.4.11 PCA standardized scores
 
 A table with PCA standardized scores ($\sqrt{n-1}\boldsymbol{U}$) is given.
 The table can be exported to `*.csv` file using 
@@ -452,6 +508,7 @@ The content of the chart is controlled with a panel:
 * "Variable on x axis" and "Variable on y axis" can be chosen from linear
 discriminants
 * "Interactive plot mode ..." allows performing measurements of angles and 
+distances between centroids.
 
 Let us assume that $\boldsymbol{X}\in\mathbb{R}^{n \times p}$ is a matrix with 
 data (individual observations in rows). 
@@ -506,8 +563,8 @@ button.
 The percent of the ratio of between-class variance and within-class variance is 
 obtained as
 $$
-\%tr_k = \frac{\lambda_k}{\sum_{i=1}^{\min(p, m-1)} \lambda_i} = 
-\frac{\lambda_k}{tr(\boldsymbol{S}_w^{-1} \boldsymbol{S}_b)}
+\%tr_k = \frac{\lambda_k}{\sum_{i=1}^{\min(p, m-1)} \lambda_i}\cdot 100 = 
+\frac{\lambda_k}{tr(\boldsymbol{S}_w^{-1} \boldsymbol{S}_b)}\cdot 100
 $$
 
 ### 1.5.5 Discriminant coefficients

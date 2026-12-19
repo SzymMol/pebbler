@@ -6,6 +6,9 @@
 \usage{
 run_pebbler()
 }
+\value{
+NULL object
+}
 \description{
 Run pebbler ShinyApp
 }
